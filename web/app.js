@@ -37,7 +37,7 @@ function renderSources(list, query, max = 6) {
     card.innerHTML = `
       <div class="card-top">
         <a class="art" href="#art-${a.n}" id="art-${a.n}">مادة ${AR_NUM(a.n)}</a>
-        <span class="score">${(score * (score <= 1 ? 100 : 1)).toFixed(score <= 1 ? 0 : 1)}${score <= 1 ? '٪ تشابه' : ''}</span>
+        <span class="score">${Math.round(score / best * 100)}٪ تطابق</span>
       </div>
       <div class="bar-line"><i style="width:${Math.max(6, Math.round(score / best * 100))}%"></i></div>
       <p>${highlight(short, query)}</p>`;
