@@ -1,0 +1,9 @@
+node_modules/
+worker/src/corpus.js
+worker/src/embeddings.js
+data/articles.json
+data/constitution.json
+data/const_raw.txt
+data/embeddings.bin
+data/embeddings.meta.json
+.env
