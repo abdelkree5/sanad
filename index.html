@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سند — اسأل الدستور المصري</title>
+<meta name="description" content="بحث دلالي واستدلال في دستور جمهورية مصر العربية ٢٠١٤ مع إحالة لكل مادة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261229f">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <div class="brand">
+      <span class="mark">س</span>
+      <div>
+        <h1>سند</h1>
+        <p>اسأل دستور مصر ٢٠١٤ واستشهد بالمواد</p>
+      </div>
+    </div>
+    <a class="repo" href="https://github.com/abdelkree5/sanad" target="_blank" rel="noopener">الكود على GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="ask" class="ask">
+    <input id="q" type="search" placeholder="اكتب سؤالك… مثال: كم مدة عضوية مجلس النواب؟" autocomplete="off" aria-label="سؤالك">
+    <button type="submit">اسأل</button>
+  </form>
+
+  <div class="chips" id="chips">
+    <button type="button">كم مدة رئاسة رئيس الجمهورية</button>
+    <button type="button">هل حرية الاعتقاد مطلقة</button>
+    <button type="button">من يختص بالرقابة على دستورية القوانين</button>
+    <button type="button">ما حكم التعذيب</button>
+    <button type="button">كم عدد أعضاء مجلس النواب</button>
+  </div>
+
+  <section id="answer" class="answer" hidden>
+    <div class="answer-head">
+      <span class="tag" id="answer-tag">جواب</span>
+      <span class="mode" id="mode"></span>
+    </div>
+    <div id="answer-body" class="answer-body"></div>
+  </section>
+
+  <section id="results" class="results"></section>
+
+  <section class="how">
+    <h2>كيف يعمل</h2>
+    <ol>
+      <li>الدستور مقسّم إلى مواده الـ٢٤٧ كما وردت في النص الأصلي.</li>
+      <li>البحث الأول BM25 على نص عربي مُطبّع: تشكيل محذوف، وألف وياء وتاء موحّدة، وتجذيع خفيف.</li>
+      <li>ثم نموذج لغوي يعيد ترتيب النتائج ويحتفظ فقط بالمواد التي تجيب السؤال فعلاً.</li>
+      <li>الإجابة تُكتب من تلك المواد وحدها، وكل معلومة تحمل رقم المادة التي جاءت منها، وإن لم توجد المعلومة يقول الموقع ذلك.</li>
+    </ol>
+    <p class="metric" id="metric"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>النص المصدر: دستور جمهورية مصر العربية ٢٠١٤ من ويكي مصدر. الأرقام المذكورة في التقييم محسوبة على ٣٠ سؤالاً مُعلَّماً في مستودع المشروع.</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js?v=20261229f"></script>
+</body>
+</html>
