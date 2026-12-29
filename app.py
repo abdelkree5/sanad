@@ -8,6 +8,7 @@ import json, os, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "service"))
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from rag import Sanad
@@ -42,3 +43,7 @@ def ask(body: Ask):
         "sources": [{"n": s["n"], "text": s["text"], "score": round(s["score"], 3)} for s in r["sources"]],
         "trace": r["trace"],
     }
+
+
+# serve the static site from the same origin, after the API routes
+app.mount("/", StaticFiles(directory=str(ROOT / "web"), html=True), name="site")
