@@ -4,6 +4,8 @@ const $ = s => document.querySelector(s);
 const form = $('#ask'), input = $('#q'), resultsEl = $('#results');
 const answerEl = $('#answer'), answerBody = $('#answer-body'), answerTag = $('#answer-tag'), modeEl = $('#mode');
 
+const API = 'https://script.google.com/macros/s/AKfycby89dyRkU0uSA605PRI05ct1CgsVwUjHANm7xjVfVUX1LiUr8GUjpAHHIDncNLPDcYl/exec';
+
 let docs = [], index = null;
 let apiMode = null; // 'llm' | 'extractive'
 
@@ -67,9 +69,7 @@ async function ask(q) {
   let payload = null;
   if (apiMode !== 'extractive') {
     try {
-      const r = await fetch('api/ask', {
-        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q })
-      });
+      const r = await fetch(API + '?q=' + encodeURIComponent(q));
       if (r.ok) { payload = await r.json(); apiMode = 'llm'; }
       else apiMode = 'extractive';
     } catch { apiMode = 'extractive'; }
@@ -78,7 +78,7 @@ async function ask(q) {
   if (payload && payload.answer) {
     answerEl.hidden = false;
     answerTag.textContent = 'جواب';
-    modeEl.textContent = 'من المواد المسترجعة فقط';
+    modeEl.textContent = 'إجابة مولَّدة من المواد المسترجعة فقط';
     answerBody.innerHTML = linkifyCitations(payload.answer);
     const srcs = (payload.sources || []).map(s => ({ i: docs.findIndex(d => d.n === s.n), score: s.score ?? 0.5 }))
       .filter(s => s.i >= 0);
