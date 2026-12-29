@@ -10,6 +10,9 @@ def clean(s):
     s = re.sub(r'<ref[^>]*>.*?</ref>', '', s, flags=re.S)
     s = re.sub(r'<[^>]+>', '', s)
     s = s.replace('&nbsp;', ' ')
+    # drop wikitext section headings that leaked into article bodies (== الفصل الثاني ==)
+    s = re.sub(r'=+[^=\n]{2,80}=+', ' ', s)
+    s = re.sub(r'[ \t]+', ' ', s)
     return s
 
 parts = re.split(r'=+\s*(?:مادة|المادة)\s*(\d+)\s*=+', raw)
@@ -38,3 +41,11 @@ json.dump({'source':'https://ar.wikisource.org/wiki/دستور_جمهورية_م
            'preamble': preamble.strip(), 'articles': out}, open('constitution.json','w',encoding='utf-8'), ensure_ascii=False, indent=1)
 for a in out[:2]+out[140:142]:
     print('---', a['n'], a['text'][:200])
+
+# served corpus: one article per entry, heading markers already stripped
+import json as _json
+_json.dump({'title': 'دستور جمهورية مصر العربية 2014',
+            'source': 'https://ar.wikisource.org/wiki/دستور_جمهورية_مصر_العربية_(2014)',
+            'articles': [{'n': a['n'], 'text': a['text']} for a in out]},
+           open('articles.json', 'w', encoding='utf-8'), ensure_ascii=False)
+print('wrote articles.json')

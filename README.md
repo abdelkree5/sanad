@@ -42,7 +42,7 @@ them. `node eval/run_eval.mjs` reports retrieval quality:
 
 | retriever | Recall@1 | Recall@3 | Recall@5 | MRR |
 |---|---|---|---|---|
-| BM25 | 0.733 | 0.833 | 0.933 | 0.807 |
+| BM25 | 0.767 | 0.833 | 0.900 | 0.822 |
 | bge-m3 dense | see run | | | |
 | BM25 + dense (RRF) | see run | | | |
 
