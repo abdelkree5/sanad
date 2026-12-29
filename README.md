@@ -4,7 +4,7 @@ A question-answering system over the full text of the Egyptian Constitution of 2
 Arabic retrieval, and answers that cite the article they came from. Every claim in the answer carries
 an article number, and when the constitution does not say it, the system says so instead of inventing.
 
-**Live demo:** https://sanad.abdelkreemfrahat5.workers.dev
+**Live demo:** https://abdelkree5.github.io/sanad/
 
 ## What it does
 
@@ -34,6 +34,17 @@ articles.json (247 articles, parsed from the Wikisource text)
 - **Answering**: Llama 3.3 70B on Workers AI, grounded strictly in the retrieved passages, with a
   refusal instruction for questions the text does not answer.
 - **Everything runs on Cloudflare Workers free tier**: no servers, no paid API keys.
+
+
+## Deployment as it actually runs
+
+- **Site:** GitHub Pages, from the `gh-pages` branch (`scripts/publish_pages.sh`).
+- **Answer endpoint:** a Google Apps Script web app (`service/Code.gs`), public-read with CORS, key held in the script:
+  `GET /exec?q=<question>` returns `{answer, sources[{n,text,score}], trace}`.
+- The page retrieves with BM25 in the browser, then calls that endpoint for reranking and the grounded answer.
+- Other entry points in the repo, kept for anyone who wants them: `api/ask.js` (Vercel), `worker/src/api-worker.js` (Cloudflare), `service/app.py` (FastAPI, `uvicorn app:app`).
+
+The eval numbers below come from `web/retrieval.js`, which is the same retrieval code the page runs.
 
 ## Evaluation
 
