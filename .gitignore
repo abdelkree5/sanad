@@ -7,3 +7,4 @@ data/const_raw.txt
 data/embeddings.bin
 data/embeddings.meta.json
 .env
+service/__pycache__/
