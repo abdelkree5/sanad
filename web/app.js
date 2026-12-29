@@ -104,7 +104,7 @@ document.querySelectorAll('#chips button').forEach(b =>
   b.addEventListener('click', () => { input.value = b.textContent; ask(b.textContent); }));
 
 (async function boot() {
-  const data = await fetch('data/articles.json').then(r => r.json());
+  const data = await fetch('data/articles.json?v=20261229b').then(r => r.json());
   docs = data.articles;
   index = new BM25(docs);
   $('#metric').textContent = 'التقييم على ٣٠ سؤالاً: BM25 وحده يصل إلى استرجاع ٩٣٪ من المواد الصحيحة داخل أفضل ٥ نتائج، و٧٣٪ في المرتبة الأولى. الأرقام الكاملة في eval/.';
